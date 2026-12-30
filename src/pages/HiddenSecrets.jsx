@@ -115,7 +115,7 @@ const HiddenSecrets = () => {
   }
 
   return (
-    <div className="game-container">
+    <div className="game-container hidden-secrets">
       <h2>Hidden Secret Game</h2>
 
       <div className="score">Score: {score}</div>

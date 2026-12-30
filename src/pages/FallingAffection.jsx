@@ -97,7 +97,7 @@ const FallingAffection = () => {
 
   return (
     <PageWrapper>
-      <div className="game-container">
+      <div className="game-container falling-game">
         <h1>💖 Falling Affection</h1>
         <h2>Score: {score}</h2>
         <h2>⏱ Time: {timeLeft}s</h2>

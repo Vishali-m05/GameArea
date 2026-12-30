@@ -1,16 +1,29 @@
-# React + Vite
+# GameArea
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+GameArea is a React + Vite collection of five mini experiences: Speed of Love, Hidden Secrets, Falling Affection, Cute Quiz, and Talk to Me.
 
-Currently, two official plugins are available:
+## Frontend setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install dependencies: `npm install`
+2. Copy `.env.example` to `.env` and set `VITE_CHAT_API_URL` to your chat API endpoint.
+3. Start the frontend: `npm run dev`
 
-## React Compiler
+For local development, the chat API URL should normally be `http://localhost:5000/api/chat`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Chat server setup
 
-## Expanding the ESLint configuration
+1. Open the `server` folder: `cd server`
+2. Install server dependencies: `npm install`
+3. Copy `server/.env.example` to `server/.env`.
+4. Add your Groq API key as `GROQ_API_KEY`. Keep this key on the server only; never add it to a `VITE_` variable or commit the `.env` file.
+5. Start the server: `npm run dev` (or `npm start`).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The chat endpoint is `POST /api/chat`. It accepts a `message` and recent `history` so replies can use the current conversation context.
+
+## Quiz response sheet
+
+After completing Cute Quiz, the participant can review all selected answers, print or save the response sheet as a PDF, and open a WhatsApp chat with a prefilled response summary. The participant must confirm sending inside WhatsApp.
+
+## Deployment notes
+
+Deploy the frontend and chat server separately. Set `VITE_CHAT_API_URL` to the deployed chat server's `/api/chat` endpoint before building the frontend. Set `GROQ_API_KEY` as a secret environment variable on the chat-server host, then redeploy the chat server. Do not expose the Groq key in frontend code.

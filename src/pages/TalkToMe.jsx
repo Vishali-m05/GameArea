@@ -1,11 +1,17 @@
+
 import React, { useState, useRef, useEffect } from "react";
 import PageWrapper from "../components/PageWrapper";
 import "./TalkToMe.css";
+
+const API_URL =
+  import.meta.env.VITE_CHAT_API_URL ||
+  "https://gamearea-1.onrender.com/api/chat";
 
 const TalkToMe = () => {
   const [messages, setMessages] = useState([
     { text: "Hey… you finally came 😌", sender: "bot" }
   ]);
+
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
 
@@ -16,41 +22,69 @@ const TalkToMe = () => {
   }, [messages, isTyping]);
 
   const sendMessage = async () => {
-    if (!input.trim() || isTyping) return;
+    const userText = input.trim();
 
-    const userText = input;
+    if (!userText || isTyping) return;
 
-    setMessages(prev => [...prev, { text: userText, sender: "user" }]);
+    const updatedMessages = [
+      ...messages,
+      { text: userText, sender: "user" }
+    ];
+
+    setMessages(updatedMessages);
     setInput("");
     setIsTyping(true);
 
+    // Convert chat history into AI conversation format.
+    const conversationHistory = updatedMessages
+      .slice(-21)
+      .map((msg) => ({
+        role: msg.sender === "user" ? "user" : "assistant",
+        content: msg.text
+      }));
+
     try {
-      const response = await fetch("https://gamearea-1.onrender.com/api/chat", {
+      const response = await fetch(API_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ message: userText })
+        body: JSON.stringify({
+          message: userText,
+          messages: conversationHistory
+        })
       });
 
       const data = await response.json();
-      const delay = Math.min(1500, 300 + userText.length * 30);
-      setTimeout(() => {
-        setMessages(prev => [
-          ...prev,
-          {
-            text: data.reply || "Hmm… say that again? 😅",
-            sender: "bot"
-          }
-        ]);
-        setIsTyping(false);
-      }, 700);
+
+      if (!response.ok) {
+        throw new Error(data.error || "Chat server request failed");
+      }
+
+      if (!data.reply) {
+        throw new Error("The AI returned an empty response");
+      }
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          text: data.reply,
+          sender: "bot"
+        }
+      ]);
 
     } catch (error) {
-      setMessages(prev => [
+      console.error("Chatbot error:", error);
+
+      setMessages((prev) => [
         ...prev,
-        { text: "Server not responding 😢", sender: "bot" }
+        {
+          text: "I'm having trouble connecting right now. Please try again! 💗",
+          sender: "bot"
+        }
       ]);
+
+    } finally {
       setIsTyping(false);
     }
   };
@@ -62,7 +96,10 @@ const TalkToMe = () => {
 
           <div className="chat-messages">
             {messages.map((msg, index) => (
-              <div key={index} className={`message ${msg.sender}`}>
+              <div
+                key={index}
+                className={`message ${msg.sender}`}
+              >
                 <div className="bubble">{msg.text}</div>
               </div>
             ))}
@@ -70,7 +107,9 @@ const TalkToMe = () => {
             {isTyping && (
               <div className="message bot">
                 <div className="typing">
-                  <span></span><span></span><span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
                 </div>
               </div>
             )}
@@ -83,6 +122,7 @@ const TalkToMe = () => {
               type="text"
               placeholder="Say something sweet… 😏"
               value={input}
+              disabled={isTyping}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
@@ -91,7 +131,11 @@ const TalkToMe = () => {
                 }
               }}
             />
-            <button onClick={sendMessage} disabled={isTyping}>
+
+            <button
+              onClick={sendMessage}
+              disabled={isTyping || !input.trim()}
+            >
               {isTyping ? "Typing..." : "Send 💌"}
             </button>
           </div>
