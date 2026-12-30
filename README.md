@@ -4,16 +4,7 @@
 
 **GameArea** is a fun, interactive and responsive web application that brings together five entertaining experiences in one place. It combines mini-games, interactive quizzes and an AI-powered flirty chatbot with a modern interface designed for both desktop and mobile users.
 
-<p align="center">
-  <a href="https://game-area-b4c06oq55-vishali-m05s-projects.vercel.app/">
-    <strong>🌐 Visit the Live Website</strong>
-  </a>
-</p>
 
-<p align="center">
-  <a href="https://github.com/Vishali-m05/GameArea">GitHub Repository</a> ·
-  <a href="https://game-area-b4c06oq55-vishali-m05s-projects.vercel.app/">Live Demo</a>
-</p>
 
 ---
 
@@ -413,30 +404,6 @@ Your website should now be accessible through the Vercel deployment URL.
 
 **Deployment security:** Keep `GROQ_API_KEY` exclusively in your backend hosting provider's secret environment variables. Never expose it through a frontend `VITE_` variable.
 
----
-
-## 🔒 Environment Variables
-
-The project uses separate environment variables for the frontend and backend.
-
-| Variable | Location | Purpose |
-|---|---|---|
-| `VITE_CHAT_API_URL` | Frontend `.env` / Vercel | Backend chat endpoint |
-| `GROQ_API_KEY` | `server/.env` / Render | Authenticate with Groq |
-
-Example local structure:
-
-```text
-GameArea/
-│
-├── .env
-│
-└── server/
-    ├── .env
-    └── .env.example
-```
-
-Never upload actual secrets to GitHub.
 
 ---
 
@@ -482,6 +449,14 @@ If you want to improve GameArea:
 **Repository:** https://github.com/Vishali-m05/GameArea
 
 **Live Demo:** https://game-area-b4c06oq55-vishali-m05s-projects.vercel.app/
+
+---
+
+## Contact
+
+For questions, feedback, or collaboration opportunities, feel free to contact me at:
+
+**Email:** vishalimadana2005@gmail.com
 
 ---
 
